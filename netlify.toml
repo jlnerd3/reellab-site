@@ -1,0 +1,12 @@
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacypolicy"
+  status = 301
+[[redirects]]
+  from = "/strategy-call"
+  to = "/contact"
+  status = 301

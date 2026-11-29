@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#f5f2ea">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="dns-prefetch" href="https://fresnel.vimeocdn.com">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelLab | Los Angeles Video Marketing Agency for Premium Brands</title>
+<meta name="description" content="ReelLab builds your brand's social media presence at award-winning standards. Cinematic film and content from a 2× Emmy-winning filmmaker in Los Angeles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ReelLab | Los Angeles Video Marketing Agency for Premium Brands">
+<meta property="og:description" content="We build your brand&#39;s social media presence at award-winning standards. Film and content from a 2&times; Emmy-winning filmmaker in Los Angeles.">
+<meta property="og:url" content="https://reellab.la/">
+<meta property="og:image" content="https://reellab.la/images/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://reellab.la/images/og-share.jpg">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NMB967ZD');</script>
+<style>
+/* VOICE: premium studio, editorial calm. IDEA: a film's opening titles — credits marquee,
+   timecode markers, one gold highlight. COLOUR: cream page, ink bands, champagne accent.
+   TYPE: DM Sans (local). LAYOUT: 1160px wrap, full-bleed bands. */
+:root{
+  --cream:#f5f2ea; --stone:#ece7da; --ink:#121210; --night:#0c0c0a;
+  --gold:#c9b88e; --gold-deep:#8a7a55; --line:rgba(18,18,16,.14); --line-l:rgba(245,242,234,.16);
+  --mute:rgba(18,18,16,.60); --mute-l:rgba(245,242,234,.60);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "DM Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(20px,4vw)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.band{padding-block:clamp(72px,9vw,120px)}
+.dark{background:var(--night);color:var(--cream)}
+.dark .eyebrow{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 "DM Sans",sans-serif;letter-spacing:-.01em;text-decoration:none;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:#000}
+.btn-cream{background:var(--cream);color:var(--ink)}
+.btn-line{border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn-line:hover{border-color:var(--gold)}
+.pdot{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#d6c7a3,#bfae82);flex:none}
+.pdot svg{width:10px;height:10px;fill:var(--ink);margin-left:2px}
+
+/* nav */
+.top{position:sticky;top:0;z-index:70;background:rgba(245,242,234,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(18,18,16,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;min-height:64px;padding-block:12px}
+.logo{width:122px;flex:none}
+.nav{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:22px;font-size:13.5px;font-weight:600}
+.nav a{text-decoration:none;color:rgba(18,18,16,.7);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.nav-cta{min-height:38px;padding:0 18px;font-size:13px}
+@media (max-width:680px){
+  .logo{width:106px}
+}
+
+/* hero */
+.hero .wrap{padding-block:clamp(56px,8vw,110px) clamp(40px,5vw,64px);display:grid;gap:26px}
+.hero h1{font-size:clamp(42px,5.9vw,78px)}
+.hero .hl{position:relative;z-index:1;white-space:nowrap}
+.hero .hl::after{content:"";position:absolute;left:-.04em;right:-.05em;bottom:.13em;height:.3em;background:linear-gradient(90deg,rgba(214,199,163,.95),rgba(201,184,142,.5));z-index:-1;border-radius:3px;transform:rotate(-.4deg)}
+.hero .lede{font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--mute);max-width:46ch;letter-spacing:-.02em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+
+/* credits marquee */
+.credits{border-block:1px solid var(--line);padding-block:16px;overflow:hidden;background:var(--cream)}
+.credits .rail{display:flex;gap:44px;width:max-content;animation:roll 36s linear infinite}
+.credits span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,18,16,.45);white-space:nowrap}
+.credits span::after{content:"·";margin-left:44px;color:var(--gold)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.credits .rail{animation:none}}
+
+/* session */
+.sess-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+.sess-head h2{font-size:clamp(38px,5.2vw,68px)}
+.sess-head p{color:var(--mute-l);font-size:clamp(17px,1.6vw,20px);line-height:1.45}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{border:1px solid var(--line-l);border-radius:18px;padding:26px 24px 22px;background:rgba(245,242,234,.03);display:flex;flex-direction:column;gap:14px}
+.step.gold{background:linear-gradient(160deg,#d6c7a3,#c6b589);color:var(--ink);border-color:rgba(18,18,16,.2)}
+.step .tc{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.step.gold .tc{color:rgba(18,18,16,.55)}
+.step h3{font-size:clamp(22px,2vw,27px);letter-spacing:-.035em}
+.step p{font-size:15px;line-height:1.5;color:var(--mute-l)}
+.step.gold p{color:rgba(18,18,16,.66)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.tags i{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--line-l);color:var(--mute-l)}
+.step.gold .tags i{border-color:rgba(18,18,16,.25);color:rgba(18,18,16,.6)}
+@media (max-width:860px){.sess-head{grid-template-columns:1fr;align-items:start}.steps{grid-template-columns:1fr}}
+
+/* proof */
+.proof-head h2{font-size:clamp(34px,4.4vw,56px);max-width:19ch}
+.statrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.stat{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(34px,3.6vw,52px);font-weight:700;letter-spacing:-.06em;line-height:.95}
+.stat b sup{font-size:.5em;vertical-align:.5em;letter-spacing:0}
+.stat span{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.logowall{margin-top:clamp(28px,4vw,44px);background:var(--night);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.logowall img{width:100%;height:auto;display:block}
+.logotrack{display:none}
+@media (max-width:680px){
+  .logowall{padding:20px 0;overflow:hidden}
+  .logowall .whole{display:none}
+  .logowall{-webkit-overflow-scrolling:touch;overflow-x:auto;scrollbar-width:none}
+  .logowall::-webkit-scrollbar{display:none}
+  .logotrack{display:flex;width:max-content}
+  .logotrack img{height:560px;width:auto;display:block}
+}
+@media (prefers-reduced-motion: reduce){.logotrack{animation:none}}
+@media (max-width:760px){.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* miss */
+.miss{background:var(--stone)}
+.miss-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 72px;align-items:start}
+.miss h2{font-size:clamp(36px,4.6vw,60px)}
+.miss .lede{margin-top:22px;font-size:clamp(17px,1.7vw,20px);line-height:1.5;color:var(--mute);max-width:40ch}
+.mp{counter-reset:mp}
+.mp article{counter-increment:mp;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.mp article:first-child{padding-top:6px}
+.mp article::before{content:"0" counter(mp);font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold-deep);padding-top:6px}
+.mp h3{grid-column:2;font-size:clamp(20px,1.9vw,25px);letter-spacing:-.03em}
+.mp p{grid-column:2;margin-top:8px;font-size:15px;line-height:1.5;color:var(--mute)}
+@media (max-width:860px){.miss-grid{grid-template-columns:1fr}}
+
+/* work */
+.work-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px 64px;align-items:end;margin-bottom:clamp(34px,4.5vw,52px)}
+.work-head h2{font-size:clamp(38px,5.2vw,68px)}
+.work-head p{color:var(--mute-l);font-size:clamp(17px,1.6vw,20px);line-height:1.45}
+.films{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.film{border:1px solid var(--line-l);border-radius:18px;overflow:hidden;background:#111;grid-column:span 4}
+.film.big{grid-column:span 8}
+.fr{position:relative;aspect-ratio:16/9;background:#101010}
+.fr.sq{aspect-ratio:1/1}
+
+
+.fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s ease;z-index:2}
+.fr iframe.ld{opacity:1}
+.flab{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line-l)}
+.flab span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-l)}
+.flab b{font-size:14px;font-weight:600;letter-spacing:-.02em}
+@media (max-width:900px){.film,.film.big{grid-column:span 6}}
+@media (max-width:620px){.work-head{grid-template-columns:1fr}.film,.film.big{grid-column:span 12}}
+
+/* different */
+.diff h2{font-size:clamp(34px,4.4vw,58px);max-width:20ch}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.dgrid article{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+.dgrid article b{font-size:clamp(26px,2.4vw,34px);font-weight:700;letter-spacing:-.05em;color:var(--gold-deep);line-height:1}
+.dgrid h3{grid-column:2;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.03em}
+.dgrid p{grid-column:2;margin-top:8px;font-size:15px;line-height:1.5;color:var(--mute)}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+
+/* cta */
+.cta .card{background:radial-gradient(circle at 85% 15%,rgba(214,199,163,.22),transparent 36%),linear-gradient(135deg,#171715,#080807);color:var(--cream);border-radius:clamp(22px,3vw,34px);padding:clamp(48px,7vw,88px) clamp(24px,5vw,72px);text-align:center;display:grid;justify-items:center;gap:20px}
+.cta .eyebrow{color:var(--gold)}
+.cta h2{font-size:clamp(32px,4.6vw,58px);max-width:18ch}
+.cta p{color:var(--mute-l);font-size:clamp(16px,1.7vw,19px);line-height:1.5;max-width:44ch}
+.cta .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font-size:13px;color:var(--mute-l);margin-top:4px}
+.cta .contact b{color:var(--cream);font-weight:600}
+
+/* footer */
+footer{background:var(--night);color:var(--mute-l)}
+footer .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;padding-block:clamp(40px,5vw,60px) 28px}
+.fcol{display:grid;gap:14px;align-content:start;justify-items:start}
+footer .flogo{width:132px}
+footer .tag{font-size:13.5px;max-width:34ch}
+footer .legal{display:flex;gap:10px;align-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+footer .legal a{color:var(--mute-l);text-decoration:none}
+footer .legal a:hover{color:var(--cream)}
+.fitem span{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,242,234,.4)}
+.fitem a{display:inline-block;margin-top:5px;font-size:16px;font-weight:500;letter-spacing:-.02em;color:rgba(245,242,234,.88);text-decoration:none}
+footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line-l);padding-block:18px 26px;font-size:12.5px}
+@media (max-width:760px){footer .grid{grid-template-columns:1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* polish pass */
+.pb{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;padding:0;border:0;cursor:pointer;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pb::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border:1px solid rgba(214,199,163,.7);border-radius:50%;background:rgba(10,10,9,.35) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6 4.2v7.6l6.4-3.8z" fill="%23c9b88e"/></svg>') center/22px no-repeat;transition:transform .25s ease}
+.fr:hover .pb{transform:scale(1.035)}
+.fr:hover .pb::after{transform:translate(-50%,-50%) scale(1.07)}
+.pb:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.credits{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.reelcard{position:relative;margin-top:28px;aspect-ratio:19/10;border-radius:20px;overflow:hidden;background:#0e0e0c;border:1px solid var(--line)}
+.reelposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.reelcard video{position:absolute;left:50%;top:50%;width:103%;aspect-ratio:16/9;height:auto;transform:translate(-50%,-50%);border:0;opacity:0;transition:opacity .8s ease;z-index:1}
+.reelcard video.ld{opacity:1}
+.reelcard .sndbtn{position:absolute;right:14px;bottom:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid rgba(245,242,234,.35);background:rgba(10,10,9,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f5f2ea;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:border-color .25s}
+.reelcard .sndbtn:hover{border-color:var(--gold)}
+.reelcard .sndbtn svg{width:20px;height:20px}
+.reelcard .sndbtn .on{display:none}
+.reelcard .sndbtn.live .on{display:block}
+.reelcard .sndbtn.live .off{display:none}
+.reelcard::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, rgba(214,199,163,.12), transparent 50%)}
+.reeltag{position:absolute;left:14px;bottom:14px;z-index:4;display:inline-flex;align-items:center;gap:12px;padding:9px 16px;border-radius:999px;background:rgba(12,12,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(245,242,234,.18);text-decoration:none}
+.reeltag span{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.reeltag b{font-size:12.5px;font-weight:600;color:var(--cream);letter-spacing:-.01em}
+@media (max-width:680px){.reelcard{aspect-ratio:16/10}.reelcard video{width:114%}}
+@media (max-width:680px){
+  .hero .wrap{padding-block:42px 36px;gap:0}
+  .hero .eyebrow{font-size:10.5px;letter-spacing:.12em;white-space:nowrap}
+  .hero .eyebrow{margin-bottom:14px}
+  .hero h1{margin-bottom:16px}
+  .hero .lede{margin-bottom:24px;font-size:17.5px}
+  .hero .cta-row{margin-top:0;gap:10px;flex-wrap:nowrap}
+  .hero .cta-row .btn{padding:14px 18px;font-size:14.5px;white-space:nowrap}
+  .hero .cta-row .btn .ic{width:22px;height:22px;margin-right:8px}
+  .hero .reelcard{margin-top:30px}
+}
+.menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;padding:0}
+.menu-btn svg{width:17px;height:17px;stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round}
+@media (max-width:680px){
+  .menu-btn{display:inline-flex;order:2}
+  .top .nav{display:none}
+  .top .nav.open{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex-basis:100%;order:4;margin:10px 0 6px;font-size:15px}
+}
+
+.bgp{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.bgp.ld{opacity:1}
+.fr .pb{background-color:transparent}
+.pb.ghost{background-image:none !important}
+.fr.sq .bgp,.fr.vt .bgp{left:50%;top:50%;width:178%;height:178%;transform:translate(-50%,-50%)}
+
+/* grand slam pass */
+.diff.band{padding-bottom:clamp(20px,3vw,48px)}
+.cta.band{padding-top:clamp(12px,2vw,32px)}
+html{scroll-behavior:smooth}
+::selection{background:#c9b88e;color:#121210}
+.dark,.cta .card{position:relative;isolation:isolate}
+.dark::after,.cta .card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+.cta .card::after{border-radius:inherit}
+@media (prefers-reduced-motion: no-preference){
+  .hero .eyebrow,.hero h1,.hero .lede,.hero .cta-row,.hero .reelcard{opacity:0;transform:translateY(16px);animation:hin .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1{animation-delay:.12s}.hero .lede{animation-delay:.26s}.hero .cta-row{animation-delay:.38s}.hero .reelcard{animation-delay:.5s}
+  @keyframes hin{to{opacity:1;transform:none}}
+  .hero .hl::after{transform:scaleX(0);transform-origin:0 60%;animation:mark .7s cubic-bezier(.65,0,.35,1) 1s forwards}
+  @keyframes mark{to{transform:scaleX(1)}}
+}
+.top{transition:box-shadow .3s ease}
+.top.sc{box-shadow:0 1px 0 var(--line),0 10px 28px rgba(18,18,16,.07)}
+.credits:hover #rail{animation-play-state:paused}
+.steps>*:nth-child(2),.films .film:nth-child(2),.grid4>*:nth-child(2),.statrow>*:nth-child(2){transition-delay:.08s}
+.steps>*:nth-child(3),.films .film:nth-child(3),.grid4>*:nth-child(3),.statrow>*:nth-child(3){transition-delay:.16s}
+.films .film:nth-child(4),.grid4>*:nth-child(4),.statrow>*:nth-child(4){transition-delay:.24s}
+.films .film:nth-child(5){transition-delay:.1s}.films .film:nth-child(6){transition-delay:.18s}.films .film:nth-child(7){transition-delay:.26s}
+.step{transition:transform .35s ease,box-shadow .35s ease}
+.step:hover{transform:translateY(-3px)}
+.reelcard{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.reelcard:hover{transform:scale(1.006)}
+.reeltag b{transition:transform .25s ease;display:inline-block}
+.reelcard:hover .reeltag b{transform:translateX(3px)}
+.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+.btn:hover{transform:translateY(-1.5px)}
+.btn:active{transform:translateY(0)}
+
+/* proof video background */
+.vproof{position:relative;isolation:isolate;color:var(--cream)}
+.vproof .pbg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0b0b09}
+.vproof .pbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.vproof .pbg video{opacity:0;transition:opacity 1.2s ease}
+.vproof .pbg video.ld{opacity:1}
+.vproof .pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,.86),rgba(10,10,9,.62) 42%,rgba(10,10,9,.9))}
+.vproof .proof-head h2{color:var(--cream)}
+.vproof .statrow{border-top-color:rgba(245,242,234,.22)}
+.vproof .stat{border-bottom-color:rgba(245,242,234,.22)}
+.vproof .stat b{color:var(--cream)}
+.vproof .stat span{color:var(--mute-l)}
+.vproof .logowall{background:rgba(10,10,9,.6);border:1px solid rgba(245,242,234,.14);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@media (max-width:680px){
+  .vproof{padding-bottom:0}
+  .vproof .logowall{margin-top:44vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;border:0;background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .vproof .pbg::after{background:linear-gradient(180deg,rgba(10,10,9,.92),rgba(10,10,9,.78) 30%,rgba(10,10,9,.03) 58%,rgba(10,10,9,.06))}
+  .vproof .pbg img,.vproof .pbg video{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+}
+/* interaction polish */
+*{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+[id]{scroll-margin-top:92px}
+.nav a[aria-current="page"]{color:var(--gold-deep);position:relative}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:-8px;width:4px;height:4px;border-radius:50%;background:var(--gold-deep);transform:translateX(-50%)}
+.btn:hover{box-shadow:0 12px 26px -14px rgba(10,10,9,.55)}
+@media (hover:hover) and (pointer:fine){
+  .film,.wcard,.vcard{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .film:hover,.wcard:hover,.vcard:hover{transform:translateY(-4px)}
+}
+footer .grid{grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr)}
+.flink{font-size:15px;font-weight:550;letter-spacing:-.01em;color:rgba(245,242,234,.78);text-decoration:none;width:max-content;transition:color .25s}
+.flink:hover{color:var(--gold)}
+.fawards{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,242,234,.45)}
+.fawards b{color:var(--gold);font-weight:800;margin-right:3px}
+@media (max-width:760px){footer .grid{grid-template-columns:1fr}}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.stat b,.statrow b{font-variant-numeric:tabular-nums}
+.lt{font-weight:250;letter-spacing:-.015em}
+.acc{color:inherit}
+.dark .acc{color:var(--gold)}
+.pb.ldg::before{opacity:0!important}
+.pb.ldg{cursor:default}
+.pb .spin{display:none}
+.pb.ldg .spin{display:block;position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid rgba(245,242,234,.35);border-top-color:#d6c7a3;animation:pbspin .8s linear infinite;z-index:5}
+@keyframes pbspin{to{transform:rotate(360deg)}}
+.pb[data-poster]{opacity:0;transition:opacity .6s ease}
+.pb[data-poster].pin{opacity:1}
+</style>
+<style>a[href*="netlify.com"],[id*="netlify-badge"],[class*="netlify-badge"],div[data-netlify-badge],iframe[title*="Netlify"]{display:none!important;visibility:hidden!important}</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMB967ZD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ReelLab"><img src="images/reellab-wordmark-tight.png" alt="ReelLab"></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('.top .nav').classList.toggle('open'))"><svg viewBox="0 0 17 17"><path d="M1 3.5h15M1 8.5h15M1 13.5h15"/></svg></button><nav class="nav" aria-label="Main">
+      <a href="/">Home</a><a href="/featured-work">Work</a><a href="/about">About</a><a href="/contact">Contact</a>
+    </nav>
+    <a class="btn btn-ink nav-cta" href="/contact">Book a Call</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Film &amp; Content Studio · Los Angeles</p>
+    <h1><span class="lt">Your work is <span class="hl">world class.</span></span><br>Your content <span style="white-space:nowrap">should be too.</span></h1>
+    <p class="lede">We build your brand&rsquo;s social media presence at award-winning standards.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink" href="/contact">Book a Call</a>
+      <a class="btn btn-line" href="#work"><span class="pdot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5z"/></svg></span>See the Work</a>
+    </div>
+      <div class="reelcard rv"><img class="reelposter" fetchpriority="high" src="images/hero-jen-pottery.jpg" alt="" aria-hidden="true"><video data-reel autoplay muted loop playsinline preload="auto" aria-hidden="true" src="videos/jen-bg.mp4"></video>
+      <button class="sndbtn" type="button" aria-label="Unmute video"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button><a class="reeltag" href="/featured-work"><span>Showreel</span><b>See the work &rarr;</b></a></div>
+  </div>
+</section>
+
+<div class="credits" aria-hidden="true">
+  <div class="rail" id="rail">
+    <span>Microsoft</span><span>Toyota</span><span>Apple</span><span>Chase</span><span>T&#8209;Mobile</span><span>Samsung</span><span>Walmart</span><span>Netflix</span><span>Porsche</span><span>Red Bull</span><span>Doritos</span><span>NBA</span><span>Jack Daniel&rsquo;s</span><span>Hyundai</span><span>HP</span><span>Hulu</span>
+  </div>
+</div>
+
+<section class="band dark" id="session">
+  <div class="wrap">
+    <div class="sess-head rv">
+      <div>
+        <p class="eyebrow">What We Do</p>
+        <h2 style="margin-top:18px"><span class="lt">One filming session.</span><br><span class="acc">A month of content.</span></h2>
+      </div>
+      <p>You give us one session. Here&rsquo;s what happens.</p>
+    </div>
+    <div class="steps">
+      <article class="step gold rv">
+        <span class="tc">01 / Strategy</span>
+        <h3>Set the direction.</h3>
+        <p>We hone your message + the creative approach. You just show up.</p>
+        <div class="tags"><i>Positioning</i><i>Messaging</i><i>Direction</i></div>
+      </article>
+      <article class="step rv">
+        <span class="tc">02 / Production</span>
+        <h3>Create the proof.</h3>
+        <p>Elite execution. All the right moments. Filmed, edited, optimized.</p>
+        <div class="tags"><i>Filming</i><i>Editing</i><i>Optimization</i></div>
+      </article>
+      <article class="step rv">
+        <span class="tc">03 / Distribution</span>
+        <h3>Keep the brand present.</h3>
+        <p>We publish your work on a steady rhythm, so your brand stays in the room even when you aren’t.</p>
+        <div class="tags"><i>Publishing</i><i>Platforms</i><i>Rhythm</i></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band vproof" id="proof">
+  <div class="pbg" aria-hidden="true"><img loading="lazy" decoding="async" src="images/9a14075e-Toyota-Trailer-.jpg" alt=""></div>
+  <div class="wrap">
+    <div class="proof-head rv">
+      <p class="eyebrow">Proof of Standard</p>
+      <h2 style="margin-top:18px">We&rsquo;ve helped 50+ national brands look their best.</h2>
+    </div>
+    <div class="statrow rv">
+      <div class="stat"><b>2<sup>×</sup></b><span>Emmy Awards</span></div>
+      <div class="stat"><b>10<sup>×</sup></b><span>National Ad Awards</span></div>
+    </div>
+    <div class="logowall rv"><img class="whole" loading="lazy" decoding="async" src="images/logos-marquee.webp" alt="Brands ReelLab has filmed for"><div class="logotrack" aria-hidden="true"><img src="images/logos-marquee.webp" alt="" loading="lazy" decoding="async"><img src="images/logos-marquee.webp" alt="" loading="lazy" decoding="async"></div></div>
+  </div>
+</section>
+
+<section class="band miss">
+  <div class="wrap miss-grid">
+    <div class="rv">
+      <p class="eyebrow">What Most Brands Miss</p>
+      <h2 style="margin-top:18px"><span class="lt">Clients hire the people they already trust.</span> We position you as the obvious choice.</h2>
+      <p class="lede">Nobody hires a stranger. People who&rsquo;ve watched your videos already prefer you by the time they call.</p>
+    </div>
+    <div class="mp rv">
+      <article><h3>They search.</h3><p>They look you up before they ever reach out. What they find decides if you get the call.</p></article>
+      <article><h3>They spend time with you.</h3><p>Every video they watch feels like time in the room with you. That&rsquo;s trust no ad can buy.</p></article>
+      <article><h3>They choose who they know.</h3><p>When it&rsquo;s time to decide, people go with the name they recognize. We make sure it&rsquo;s yours.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="work">
+  <div class="wrap">
+    <div class="work-head rv">
+      <div>
+        <p class="eyebrow">Featured Work</p>
+        <h2 style="margin-top:18px">See the standard.</h2>
+      </div>
+      <p>We&rsquo;re consistently trusted by the world&rsquo;s most prominent brands.</p>
+    </div>
+    <div class="films">
+      <article class="film big rv"><div class="fr"><button class="pb" data-poster="images/jen-poster.jpg" data-src="https://player.vimeo.com/video/826729224?title=0&byline=0&portrait=0&dnt=1" aria-label="Play Microsoft — National Campaign Film"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>01 / Microsoft</span><b>National Campaign Film</b></div></article>
+      <article class="film rv"><div class="fr"><button class="pb" data-poster="images/4e97740d-Screenshot-2026-07-07-at-10.26.59-AM_500kb.jpg" data-src="https://player.vimeo.com/video/1111602800?h=4d76066c4b&title=0&byline=0&portrait=0&dnt=1" aria-label="Play Walmart — Brand Storytelling"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>02 / Walmart</span><b>Brand Storytelling</b></div></article>
+      <article class="film rv"><div class="fr"><button class="pb" data-poster="images/4775c7c9-Hyundai-2.jpg" data-src="https://player.vimeo.com/video/1111552805?title=0&byline=0&portrait=0&dnt=1" aria-label="Play Hyundai — Commercial Campaign"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>03 / Hyundai</span><b>Commercial Campaign</b></div></article>
+      <article class="film rv"><div class="fr"><button class="pb" data-poster="images/9a14075e-Toyota-Trailer-.jpg" data-src="https://player.vimeo.com/video/826764029?title=0&byline=0&portrait=0&dnt=1" aria-label="Play Toyota — Branded Series"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>04 / Toyota</span><b>Branded Series</b></div></article>
+      <article class="film rv"><div class="fr"><button class="pb" data-poster="images/299478c1-Doritos_500kb.jpg" data-src="https://player.vimeo.com/video/1143238902?title=0&byline=0&portrait=0&dnt=1" aria-label="Play Doritos — Social Campaign"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>05 / Doritos</span><b>Social Campaign</b></div></article>
+      <article class="film rv"><div class="fr sq"><button class="pb" data-poster="images/bf096e16-T-Mobile-Pink-Sweats-2_500kb.jpg" data-src="https://player.vimeo.com/video/1143250505?title=0&byline=0&portrait=0&dnt=1" aria-label="Play T-Mobile — Artist Campaign"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>06 / T&#8209;Mobile</span><b>Artist Campaign</b></div></article>
+      <article class="film rv"><div class="fr sq"><button class="pb" data-poster="images/522722e5-T-Mobile-Bren-Joy-4.jpg" data-src="https://player.vimeo.com/video/1143254276?title=0&byline=0&portrait=0&dnt=1" aria-label="Play T-Mobile — Artist Series"><span class="spin" aria-hidden="true"></span></button></div><div class="flab"><span>07 / T&#8209;Mobile</span><b>Artist Series</b></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band diff">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">How We&rsquo;re Different</p>
+      <h2 style="margin-top:18px"><span class="lt">World-class execution.</span> Minimal time commitment. <span class="lt acc">That&rsquo;s the difference.</span></h2>
+    </div>
+    <div class="dgrid rv">
+      <article><b>01</b><h3>Direct Access</h3><p>You work with the director. No account managers, no hand-offs. The person on the call is the person behind the camera.</p></article>
+      <article><b>02</b><h3>Your Time, Protected</h3><p>Give us one session. We plan everything, shoot fast, and leave you with a month of content.</p></article>
+      <article><b>03</b><h3>Focused on the Core Work</h3><p>No bloated scope. We only make the things that actually move your business.</p></article>
+      <article><b>04</b><h3>Award-Winning Standard</h3><p>Two Emmys, ten national ad awards. Your brand gets the same finish.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <div class="card rv">
+      <p class="eyebrow">Start Here</p>
+      <h2>See what your brand looks like at this standard.</h2>
+      <p>Thirty minutes. Tell us what you&rsquo;re building and who you want calling. You&rsquo;ll leave with a plan either way.</p>
+      <a class="btn btn-cream" href="/contact">Book a Call</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div class="fcol">
+        <a class="flogo" href="/" aria-label="ReelLab"><img src="images/reellab-wordmark-cream.png" alt="ReelLab"></a>
+        <p class="tag">Film and content for founder-led brands in Los Angeles.</p>
+        <p class="fawards"><span><b>2&times;</b> Emmy Awards</span><span><b>10&times;</b> National Ad Awards</span><span><b>50+</b> National brands</span></p>
+        <p class="legal"><a href="/privacypolicy">Privacy Policy</a><span>+</span><a href="/terms-and-conditions">Terms &amp; Conditions</a></p>
+      </div>
+      <div class="fcol fnav" style="gap:10px">
+        <div class="fitem"><span>Pages</span></div>
+        <a class="flink" href="/">Home</a>
+        <a class="flink" href="/featured-work">Work</a>
+        <a class="flink" href="/about">About</a>
+        <a class="flink" href="/contact">Contact</a>
+      </div>
+      <div class="fcol" style="gap:18px">
+        <div class="fitem"><span>Email</span><a href="mailto:josh@reellab.la">josh@reellab.la</a></div>
+        <div class="fitem"><span>Call or text</span><a href="tel:4248424690">424-842-4690</a></div>
+      </div>
+    </div>
+    <div class="bottom"><span>&copy; 2026 ReelLab</span><span>Los Angeles, CA</span></div>
+  </div>
+</footer>
+
+<script>
+  const vidwatch=(f,done)=>{let fin=false;const fire=()=>{if(fin)return;fin=true;removeEventListener('message',onmsg);done();};
+    const onmsg=e=>{if(String(e.origin).indexOf('vimeo')<0||e.source!==f.contentWindow)return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d);}catch(_){return;}
+      if(d&&d.event==='ready'){try{f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'playProgress'}),'*');f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'play'}),'*');}catch(_){}}
+      if(d&&(d.event==='timeupdate'||d.event==='play'||d.event==='playProgress'))fire();};
+    addEventListener('message',onmsg);
+    };
+
+{
+  const rail=document.getElementById('rail');
+  rail.innerHTML+=rail.innerHTML; // seamless loop
+  const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(k++*90,450)+'ms';e.target.classList.add('in');e.target.addEventListener('transitionend',()=>{e.target.style.transitionDelay=''},{once:true});io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const saveData=navigator.connection&&(navigator.connection.saveData||/(^|-)2g/.test(navigator.connection.effectiveType||''));
+  const bgq=[]; let bgn=0;
+  const bgnext=()=>{if(bgn>=2||!bgq.length)return;bgn++;const go=bgq.shift();go();};
+  const bgdone=()=>{bgn=Math.max(0,bgn-1);bgnext();};
+  const mkbg=b=>{
+    if(saveData)return;
+    if(b.dataset.live)return; b.dataset.live=1;
+    bgq.push(()=>{
+      const fr=b.parentElement, v=b.dataset.src.match(/video\/(\d+)/)[1];
+      const hq=(b.dataset.src.match(/[?&]h=([a-f0-9]+)/)||[])[1];
+      const f=document.createElement('iframe');
+      f.className='bgp'; f.title=''; f.setAttribute('aria-hidden','true'); f.tabIndex=-1;
+      f.allow='autoplay';
+      f.src='https://player.vimeo.com/video/'+v+'?'+(hq?'h='+hq+'&':'')+'background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1';
+      let fin=false; const done=()=>{if(!fin){fin=true;bgdone();}};
+      f.addEventListener('load',done);vidwatch(f,()=>{f.classList.add('ld');b.classList.add('ghost');});
+      setTimeout(done,5000);
+      fr.insertBefore(f,b);
+    });
+    bgnext();
+  };
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mkbg(e.target);vio.unobserve(e.target)}}),{rootMargin:'900px'});
+  document.querySelectorAll('.pb').forEach(b=>vio.observe(b));
+  document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.played)return; b.dataset.played=1;
+    const fr=b.parentElement, src=b.dataset.src;
+    b.style.pointerEvents='none'; b.classList.add('ldg');
+    const f=document.createElement('iframe');
+    f.allow='autoplay; fullscreen; picture-in-picture'; f.allowFullscreen=true;
+    f.title=b.getAttribute('aria-label')||'Video';
+    f.src=src+(src.includes('?')?'&':'?')+'autoplay=1';
+    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;opacity:0;transition:opacity .45s ease';
+    let fin=false;
+    const reveal=()=>{if(fin)return;fin=true;removeEventListener('message',onmsg);f.style.opacity='1';setTimeout(()=>{const g=fr.querySelector('.bgp');if(g)g.remove();b.remove();},500);};
+    const onmsg=e=>{if(String(e.origin).indexOf('vimeo')<0||e.source!==f.contentWindow)return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d);}catch(_){return;}
+      if(d&&(d.event==='ready'||d.event==='play'||d.event==='playProgress'))reveal();};
+    addEventListener('message',onmsg);
+    fr.appendChild(f);
+  }));
+  {
+    const r=document.querySelector('[data-reel]');
+    if(r&&!saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      r.muted=true;
+      r.addEventListener('playing',()=>r.classList.add('ld'),{once:true});
+      const go=()=>{const p=r.play();if(p&&p.catch)p.catch(()=>{});};
+      (r.readyState>=2)?go():r.addEventListener('canplay',go,{once:true});
+      const sb=document.querySelector('.sndbtn');
+      if(sb){sb.addEventListener('click',()=>{r.muted=!r.muted;if(!r.muted){const p2=r.play();if(p2&&p2.catch)p2.catch(()=>{});}sb.classList.toggle('live',!r.muted);sb.setAttribute('aria-label',r.muted?'Unmute video':'Mute video');});}
+      const kick=()=>{if(r.paused)go();};
+      addEventListener('touchstart',kick,{once:true,passive:true});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick();});
+    }
+  }
+  const top=document.querySelector('.top');
+  const onsc=()=>top.classList.toggle('sc',scrollY>8);
+  onsc(); addEventListener('scroll',onsc,{passive:true});
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; cio.unobserve(e.target);
+    const node=e.target.firstChild;
+    const m=/^(\d+)/.exec(node.textContent); if(!m)return;
+    const N=+m[1], t0=performance.now(), D=700;
+    const tick=t=>{const p=Math.min(1,(t-t0)/D);node.textContent=String(Math.round(N*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick)};
+    node.textContent='0'; requestAnimationFrame(tick);
+  }),{threshold:.6});
+  document.querySelectorAll('.statrow .stat b').forEach(b=>cio.observe(b));
+  {
+    const wall=document.querySelector('.logowall'), track=document.querySelector('.logotrack');
+    if(wall&&track&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      let last=0, down=false;
+      const wrap=()=>{const w=track.scrollWidth/2; if(w>300){if(wall.scrollLeft>=w)wall.scrollLeft-=w; else if(wall.scrollLeft<1)wall.scrollLeft+=w;}};
+      wall.addEventListener('scroll',wrap,{passive:true});
+      ['touchstart','pointerdown'].forEach(e=>wall.addEventListener(e,()=>{down=true;last=Date.now()},{passive:true}));
+      ['touchend','pointerup','pointercancel','touchcancel'].forEach(e=>wall.addEventListener(e,()=>{down=false;last=Date.now()},{passive:true}));
+      let pos=null;
+      const step=()=>{if(getComputedStyle(track).display!=='none'){if(pos===null||Math.abs(pos-wall.scrollLeft)>2)pos=wall.scrollLeft;pos+=1.3;const w=track.scrollWidth/2;if(w>300&&pos>=w)pos-=w;wall.scrollLeft=pos;}else{pos=null;}requestAnimationFrame(step)};
+      requestAnimationFrame(step);
+    }
+  }
+  {
+    const bg=document.querySelector('.vproof .pbg');
+    if(bg&&!saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const io=new IntersectionObserver(es=>es.forEach(e=>{
+        if(!e.isIntersecting)return; io.unobserve(e.target);
+        const f=document.createElement('video');
+        f.muted=true; f.loop=true; f.playsInline=true; f.autoplay=true; f.preload='auto'; f.tabIndex=-1; f.setAttribute('aria-hidden','true');
+        f.src='videos/toyota-bg.mp4';
+        const lw=document.querySelector('.vproof .logowall'), pim=bg.querySelector('img');
+        f.addEventListener('playing',()=>{f.classList.add('ld');if(pim)pim.remove();},{once:true});
+        f.addEventListener('timeupdate',()=>{if(f.currentTime>0.2&&pim&&pim.parentNode)pim.remove();});
+        const fit=()=>{
+          const els=[f,pim].filter(Boolean);
+          if(matchMedia('(max-width:680px)').matches&&lw){
+            const h=Math.round(innerWidth*1.42), css='position:absolute;left:0;width:100%;height:'+h+'px;top:0;object-fit:cover';
+            els.forEach(el=>el.style.cssText=css);
+          }else{
+            els.forEach(el=>el.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover');
+          }
+        };
+        fit();
+        addEventListener('resize',()=>{clearTimeout(window.__pf);window.__pf=setTimeout(fit,150)});
+        bg.appendChild(f);
+        const p=f.play(); if(p&&p.catch)p.catch(()=>{});
+      }),{rootMargin:'1000px'});
+      io.observe(bg);
+    }
+  }
+}
+</script>
+<script>(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var b=e.target,u=b.getAttribute('data-poster');var im=new Image();im.onload=function(){b.style.backgroundImage="url('"+u+"')";b.classList.add('pin');};im.onerror=function(){b.classList.add('pin');};im.src=u;io.unobserve(b);}});},{rootMargin:'1200px'});document.querySelectorAll('[data-poster]').forEach(function(b){io.observe(b);});})()</script>
+<script>(function(){if(!/claudeusercontent\.com$/.test(location.hostname))return;var root=location.pathname.replace(/(?:featured-work|about|contact|booking-confirmed-1|booking-confirmed|privacypolicy|terms-and-conditions|home)(?:\/thanks)?\/?(?:index\.html)?$/,'');if(!root.endsWith('/'))root+='/';document.querySelectorAll('a[href^="/"],img[src^="/"]').forEach(function(el){var at=el.hasAttribute('href')?'href':'src',v=el.getAttribute(at);if(v.indexOf('//')===0)return;el.setAttribute(at,root+v.replace(/^\//,''));});})()</script>
+</body>
+</html>

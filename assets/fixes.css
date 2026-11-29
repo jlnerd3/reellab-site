@@ -1,0 +1,26 @@
+/* Launch fixes (Nov 2026)
+   Squarespace's CSS compiler broke the header width rules: calc(100% - Npx) was saved as calc(60%) / calc(72%).
+   That squeezed the header, so the logo overlapped "Home" on laptops and sat off-center on phones.
+   Selectors start with "html body:has(...)" so they outrank the old rules in custom.css. */
+@media (min-width:1121px){
+  html body:has(.reellab-homepage) .reellab-homepage .rl-header .rl-container.rl-nav,
+  html body:has(.reellab-aspect-audit) .reellab-aspect-audit .rl-header .rl-container.rl-nav,
+  html body:has(.reellab-about-page) .reellab-about-page .rl-about-header .rl-about-container.rl-about-nav,
+  html body:has(.reellab-contact-page) .reellab-contact-page .rl-contact-header .rl-contact-container.rl-contact-nav{
+    width:min(1180px, calc(100% - 64px)) !important;
+  }
+  html body:has(.reellab-homepage) .reellab-homepage .rl-header .rl-container.rl-nav .rl-logo,
+  html body:has(.reellab-aspect-audit) .reellab-aspect-audit .rl-header .rl-container.rl-nav .rl-logo,
+  html body:has(.reellab-about-page) .reellab-about-page .rl-about-header .rl-about-container.rl-about-nav .rl-about-logo,
+  html body:has(.reellab-contact-page) .reellab-contact-page .rl-contact-header .rl-contact-container.rl-contact-nav .rl-contact-logo{
+    max-width:min(455px, 30vw) !important;
+  }
+}
+@media (max-width:1120px){
+  html body:has(.reellab-homepage) .reellab-homepage .rl-header .rl-container.rl-nav,
+  html body:has(.reellab-aspect-audit) .reellab-aspect-audit .rl-header .rl-container.rl-nav,
+  html body:has(.reellab-about-page) .reellab-about-page .rl-about-header .rl-about-container.rl-about-nav,
+  html body:has(.reellab-contact-page) .reellab-contact-page .rl-contact-header .rl-contact-container.rl-contact-nav{
+    width:calc(100% - 40px) !important;
+  }
+}
