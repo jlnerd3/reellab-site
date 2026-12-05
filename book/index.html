@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Your Strategy Call | ReelLab</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; color: #121210; background: #fff; -webkit-font-smoothing: antialiased; }
+  .rl-book { max-width: 620px; margin: 0 auto; padding: 22px 20px 30px; }
+  .rl-book h2 { font-size: 22px; margin: 0 0 4px; }
+  .rl-sub { color: rgba(18,18,16,.60); font-size: 14px; margin: 0 0 14px; }
+  .rl-step { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8a7a55; margin: 22px 0 10px; }
+  .rl-step:first-of-type { margin-top: 6px; }
+  .rl-days, .rl-times { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rl-days { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .rl-chip { border: 1px solid rgba(18,18,16,.14); background: #faf8f3; color: #121210; border-radius: 12px; padding: 10px 12px; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .rl-chip:hover { border-color: #c9b88e; }
+  .rl-chip[aria-pressed="true"] { background: #121210; color: #f5f2ea; border-color: #121210; }
+  .rl-times .rl-chip { width: calc(33.333% - 6px); text-align: center; }
+  .rl-field { margin-bottom: 14px; }
+  .rl-field label { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8a7a55; margin-bottom: 6px; }
+  .rl-field input[type=text], .rl-field input[type=tel], .rl-field input[type=email] { width: 100%; padding: 14px 15px; font-size: 16px; border: 1px solid rgba(18,18,16,.14); border-radius: 12px; background: #faf8f3; color: #121210; font-family: inherit; }
+  .rl-links { font-size: 13px; margin: 4px 0 12px; }
+  .rl-links a { color: #121210; }
+  .rl-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #333; margin-bottom: 12px; }
+  .rl-check input { margin-top: 3px; width: 16px; height: 16px; flex: 0 0 16px; }
+  .rl-hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .rl-btn { width: 100%; min-height: 52px; padding: 14px; font-size: 15px; font-weight: 600; color: #f5f2ea; background: #121210; border: 0; border-radius: 999px; cursor: pointer; margin-top: 6px; font-family: inherit; }
+  .rl-btn[disabled] { opacity: .5; cursor: default; }
+  .rl-msg { font-size: 14px; margin-top: 12px; min-height: 20px; }
+  .rl-msg.err { color: #b00020; }
+  .rl-note { font-size: 13px; color: #555; }
+  .rl-done { text-align: center; padding: 30px 10px; }
+  .rl-done h2 { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="rl-book" id="rl-book">
+  <p class="rl-sub">30 minutes with Josh. Times are shown in Pacific Time.</p>
+
+  <div class="rl-step">1. Pick a day</div>
+  <div class="rl-days" id="rl-days"><span class="rl-note">Loading open times...</span></div>
+
+  <div class="rl-step">2. Pick a time</div>
+  <div class="rl-times" id="rl-times"><span class="rl-note">Choose a day first.</span></div>
+
+  <div class="rl-step">3. Your details</div>
+  <form id="rl-form" novalidate>
+    <div class="rl-field">
+      <label for="rl-name">Name</label>
+      <input type="text" id="rl-name" autocomplete="name" placeholder="Full Name">
+    </div>
+    <div class="rl-field">
+      <label for="rl-phone">Phone</label>
+      <input type="tel" id="rl-phone" autocomplete="tel" placeholder="Phone">
+    </div>
+    <div class="rl-field">
+      <label for="rl-email">Email *</label>
+      <input type="email" id="rl-email" autocomplete="email" placeholder="Email" required>
+    </div>
+    <div class="rl-hp" aria-hidden="true">
+      <label for="rl-website">Leave this empty</label>
+      <input type="text" id="rl-website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <p class="rl-links">
+      <a href="https://reellab.la/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a> |
+      <a href="https://reellab.la/terms-and-conditions" target="_blank" rel="noopener">Terms of Service</a>
+    </p>
+
+    <label class="rl-check">
+      <input type="checkbox" id="rl-c-marketing">
+      <span>I consent to receive marketing text messages from VisionArc Inc. (DBA ReelLab) at the phone number provided. Frequency may vary. Message &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.</span>
+    </label>
+    <label class="rl-check">
+      <input type="checkbox" id="rl-c-service">
+      <span>I consent to receive non-marketing text messages from VisionArc Inc. (DBA ReelLab) about my order updates, appointment reminders, etc. Frequency may vary. Message &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.</span>
+    </label>
+
+    <button type="submit" class="rl-btn" id="rl-submit">Book Your Strategy Call</button>
+    <div class="rl-msg" id="rl-msg" role="status" aria-live="polite"></div>
+  </form>
+</div>
+
+<script>
+(function () {
+  // On reellab.la this is the address of the Google script. Inside Google it stays empty.
+  var API_URL = 'https://script.google.com/macros/s/AKfycbyUcaG2y1ctrPxrGtsZ4pUk1bELqN5GRJTX3gwNh7BDdnk19RbdJxov0rO0pWp714fE1A/exec';
+
+  var inGoogle = !!(window.google && google.script && google.script.run);
+  var slots = [], chosen = null, chosenDay = null;
+  var el = function (id) { return document.getElementById(id); };
+
+  // When shown inside the contact page, make the frame as tall as the form.
+  function fit() {
+    try {
+      if (window.frameElement) {
+        var h = Math.ceil(document.getElementById('rl-book').getBoundingClientRect().height) + 4;
+        if (window.frameElement.style.height !== h + 'px') {
+          window.frameElement.style.minHeight = '0';
+          window.frameElement.style.height = h + 'px';
+        }
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+
+  function callSlots(cb) {
+    if (inGoogle) {
+      google.script.run.withSuccessHandler(cb)
+        .withFailureHandler(function () { cb({ ok: false, error: 'Could not load times.' }); })
+        .apiSlots();
+    } else {
+      fetch(API_URL + '?action=slots', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(cb)
+        .catch(function () { cb({ ok: false, error: 'Could not load times.' }); });
+    }
+  }
+
+  function callBook(data, cb) {
+    if (inGoogle) {
+      google.script.run.withSuccessHandler(cb)
+        .withFailureHandler(function () { cb({ ok: false, error: 'Something went wrong. Please try again.' }); })
+        .apiBook(data);
+    } else {
+      fetch(API_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); }).then(cb)
+        .catch(function () { cb({ ok: false, error: 'Something went wrong. Please try again.' }); });
+    }
+  }
+
+  function chip(text, pressed, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rl-chip'; b.textContent = text;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function note(target, text) {
+    target.innerHTML = '';
+    var s = document.createElement('span'); s.className = 'rl-note'; s.textContent = text;
+    target.appendChild(s);
+  }
+
+  function renderDays() {
+    var box = el('rl-days'); box.innerHTML = '';
+    var days = [];
+    slots.forEach(function (s) { if (days.indexOf(s.day) === -1) days.push(s.day); });
+    if (!days.length) { note(box, 'No open times right now. Please email josh@reellab.la.'); return; }
+    days.forEach(function (d) {
+      box.appendChild(chip(d, d === chosenDay, function () { chosenDay = d; chosen = null; renderDays(); renderTimes(); }));
+    });
+    fit();
+  }
+
+  function renderTimes() {
+    var box = el('rl-times');
+    if (!chosenDay) { note(box, 'Choose a day first.'); return; }
+    box.innerHTML = '';
+    slots.filter(function (s) { return s.day === chosenDay; }).forEach(function (s) {
+      box.appendChild(chip(s.time, chosen && chosen.iso === s.iso, function () { chosen = s; renderTimes(); }));
+    });
+    fit();
+  }
+
+  function load() {
+    callSlots(function (r) {
+      if (!r || !r.ok) { note(el('rl-days'), (r && r.error) || 'Could not load times.'); return; }
+      slots = r.slots || [];
+      if (chosenDay && !slots.some(function (s) { return s.day === chosenDay; })) chosenDay = null;
+      renderDays(); renderTimes();
+    });
+  }
+
+  function say(text, isError) {
+    var m = el('rl-msg'); m.textContent = text; m.className = 'rl-msg' + (isError ? ' err' : '');
+    fit();
+  }
+
+  el('rl-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var data = {
+      slot: chosen ? chosen.iso : '',
+      name: el('rl-name').value.trim(),
+      phone: el('rl-phone').value.trim(),
+      email: el('rl-email').value.trim(),
+      consentMarketing: el('rl-c-marketing').checked,
+      consentService: el('rl-c-service').checked,
+      website: el('rl-website').value
+    };
+    if (!data.slot) { say('Please pick a day and a time first.', true); return; }
+    if (!data.name) { say('Please enter your name.', true); return; }
+    if (!data.email) { say('Please enter your email.', true); return; }
+    if ((data.consentMarketing || data.consentService) && !data.phone) {
+      say('Please add a phone number, or untick the text message boxes.', true); return;
+    }
+    var btn = el('rl-submit'); btn.disabled = true; say('Booking your call...', false);
+    callBook(data, function (r) {
+      btn.disabled = false;
+      if (r && r.ok) {
+        var box = el('rl-book'); box.innerHTML = '';
+        var d = document.createElement('div'); d.className = 'rl-done';
+        var h = document.createElement('h2'); h.textContent = 'You are booked.';
+        var p = document.createElement('p'); p.textContent = r.when ? 'Your strategy call is set for ' + r.when + '. A calendar invite is on its way to ' + data.email + '.' : 'Thank you.';
+        d.appendChild(h); d.appendChild(p); box.appendChild(d);
+        fit();
+        try { if (window.frameElement) window.frameElement.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        return;
+      }
+      say((r && r.error) || 'Something went wrong. Please try again.', true);
+      if (r && r.refresh) { chosen = null; load(); }
+    });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
