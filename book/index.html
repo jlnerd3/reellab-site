@@ -148,6 +148,23 @@
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
 
+  // Google Analytics events. The site already has a Google tag (GTM-NMB967ZD). Inside the contact page this
+  // uses that page's tag; opened on its own (the reschedule link) it loads the same tag itself.
+  function track(name) {
+    try {
+      var w = window.frameElement ? window.parent : window;
+      w.dataLayer = w.dataLayer || [];
+      (function () { w.dataLayer.push(arguments); })('event', name);
+    } catch (e) {}
+  }
+  if (!window.frameElement && !inGoogle) {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var gt = document.createElement('script'); gt.async = true;
+    gt.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NMB967ZD';
+    document.head.appendChild(gt);
+  }
+
   function callSlots(cb) {
     if (inGoogle) {
       google.script.run.withSuccessHandler(cb)
@@ -298,6 +315,7 @@
     callBook(data, function (r) {
       btn.disabled = false;
       if (r && r.ok) {
+        track('booking_completed');
         var box = el('rl-book'); box.innerHTML = '';
         var d = document.createElement('div'); d.className = 'rl-done';
         var h = document.createElement('h2'); h.textContent = 'You are booked.';
@@ -354,7 +372,7 @@
         busy(true); say('Moving your call...', false);
         callBook({ action: 'reschedule', code: manageCode, slot: chosen.iso }, function (r) {
           busy(false);
-          if (r && r.ok) { finish('Your call is moved.', 'Your strategy call is now set for ' + r.when + '. An updated calendar invite is on its way.'); return; }
+          if (r && r.ok) { track('booking_rescheduled'); finish('Your call is moved.', 'Your strategy call is now set for ' + r.when + '. An updated calendar invite is on its way.'); return; }
           say((r && r.error) || 'Something went wrong. Please try again.', true);
           if (r && r.refresh) { chosen = null; load(); }
         });
@@ -365,7 +383,7 @@
         busy(true);
         callBook({ action: 'cancel', code: manageCode }, function (r) {
           busy(false);
-          if (r && r.ok) { finish('Your call is cancelled.', 'Your strategy call on ' + r.when + ' has been cancelled.', 'Book a new call'); return; }
+          if (r && r.ok) { track('booking_cancelled'); finish('Your call is cancelled.', 'Your strategy call on ' + r.when + ' has been cancelled.', 'Book a new call'); return; }
           el('rl-confirm-text').textContent = (r && r.error) || 'Something went wrong. Please try again.';
         });
       });

@@ -507,5 +507,24 @@ p{text-wrap:pretty}
 }
 </script>
 <script>(function(){if(!/claudeusercontent\.com$/.test(location.hostname))return;var root=location.pathname.replace(/(?:featured-work|about|contact|booking-confirmed-1|booking-confirmed|privacypolicy|terms-and-conditions|home)(?:\/thanks)?\/?(?:index\.html)?$/,'');if(!root.endsWith('/'))root+='/';document.querySelectorAll('a[href^="/"],img[src^="/"]').forEach(function(el){var at=el.hasAttribute('href')?'href':'src',v=el.getAttribute(at);if(v.indexOf('//')===0)return;el.setAttribute(at,root+v.replace(/^\//,''));});})()</script>
+<script>
+/* Sends a copy of the "Tell us what you're building" form to the Leads tab, and counts it in Google Analytics.
+   The form itself still goes to Netlify exactly as before. */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbyUcaG2y1ctrPxrGtsZ4pUk1bELqN5GRJTX3gwNh7BDdnk19RbdJxov0rO0pWp714fE1A/exec';
+  var form = document.querySelector('form[name="project-brief"]');
+  if (!form) return;
+  form.addEventListener('submit', function () {
+    try {
+      var v = function (n) { var e = form.elements[n]; return e ? e.value : ''; };
+      fetch(API, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'brief', name: v('Full Name'), company: v('Company / Brand'), email: v('Email'),
+                               phone: v('Phone'), goals: v('Brand and Goals'), website: v('company-website') }) });
+    } catch (e) {}
+    try { window.dataLayer = window.dataLayer || []; (function () { dataLayer.push(arguments); })('event', 'contact_form_sent'); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
