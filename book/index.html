@@ -148,21 +148,18 @@
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
 
-  // Google Analytics events. The site already has a Google tag (GTM-NMB967ZD). Inside the contact page this
-  // uses that page's tag; opened on its own (the reschedule link) it loads the same tag itself.
-  function track(name) {
-    try {
-      var w = window.frameElement ? window.parent : window;
-      w.dataLayer = w.dataLayer || [];
-      (function () { w.dataLayer.push(arguments); })('event', name, { send_to: 'G-YKDRY2HG5G' });   // the site's Google Analytics ID
-    } catch (e) {}
-  }
+  // Google Analytics events (Analytics account under josh@reellab.la). Inside the contact page this uses
+  // that page's Google tag; opened on its own (the reschedule link) it loads the same tag itself.
   if (!window.frameElement && !inGoogle) {
     window.dataLayer = window.dataLayer || [];
-    dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
     var gt = document.createElement('script'); gt.async = true;
-    gt.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NMB967ZD';
+    gt.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KQHD2MKN';
     document.head.appendChild(gt);
+  }
+  function track(name) {
+    try { (window.frameElement ? window.parent : window).gtag('event', name); } catch (e) {}
   }
 
   function callSlots(cb) {
