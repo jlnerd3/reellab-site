@@ -48,19 +48,45 @@
   .rl-note { font-size: 13px; color: #555; }
   .rl-done { text-align: center; padding: 30px 10px; }
   .rl-done h2 { margin-bottom: 10px; }
+  .rl-done a { color: #121210; }
+  .rl-link { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: rgba(18,18,16,.65); text-decoration: underline; cursor: pointer; }
+  .rl-manage-foot { text-align: center; margin-top: 16px; }
+  .rl-confirm { border: 1px solid rgba(18,18,16,.14); border-radius: 14px; padding: 16px; margin-top: 16px; text-align: center; font-size: 15px; }
+  .rl-confirm .rl-btn { margin-top: 12px; }
+  .rl-btn.ghost { background: #faf8f3; color: #121210; border: 1px solid rgba(18,18,16,.14); }
+  #rl-manage { margin-top: 18px; }
+  .rl-hide { display: none !important; }
+  body.rl-solo { background: #f5f2ea; padding: 28px 14px; }
+  body.rl-solo .rl-book { background: #fff; border: 1px solid rgba(18,18,16,.10); border-radius: 22px; padding: 28px 24px 30px; }
+  .rl-brand { display: none; text-align: center; font-size: 22px; font-weight: 700; margin: 0 0 16px; }
+  .rl-brand a { color: #121210; text-decoration: none; }
+  body.rl-solo .rl-brand { display: block; }
 </style>
 </head>
 <body>
+<p class="rl-brand"><a href="https://reellab.la/">ReelLab</a></p>
 <div class="rl-book" id="rl-book">
-  <p class="rl-sub">30 minutes with Josh. Times are shown in Pacific Time.</p>
+  <h2 id="rl-title" class="rl-hide">Change your strategy call</h2>
+  <p class="rl-sub" id="rl-sub">30 minutes with Josh. Times are shown in Pacific Time.</p>
 
-  <div class="rl-step">1. Pick a day</div>
+  <div class="rl-step" id="rl-step1">1. Pick a day</div>
   <div class="rl-days" id="rl-days"><span class="rl-note">Loading open times...</span></div>
 
-  <div class="rl-step">2. Pick a time</div>
+  <div class="rl-step" id="rl-step2">2. Pick a time</div>
   <div class="rl-times" id="rl-times"><span class="rl-note">Choose a day first.</span></div>
 
-  <div class="rl-step">3. Your details</div>
+  <div id="rl-manage" class="rl-hide">
+    <button type="button" class="rl-btn" id="rl-move">Move my call</button>
+    <div class="rl-msg" id="rl-mmsg" role="status" aria-live="polite"></div>
+    <div class="rl-manage-foot"><button type="button" class="rl-link" id="rl-cancel-open">Cancel this call instead</button></div>
+    <div class="rl-confirm rl-hide" id="rl-confirm">
+      <div id="rl-confirm-text">Cancel this call?</div>
+      <button type="button" class="rl-btn" id="rl-cancel-yes">Yes, cancel my call</button>
+      <button type="button" class="rl-btn ghost" id="rl-cancel-no">Keep my call</button>
+    </div>
+  </div>
+
+  <div class="rl-step" id="rl-step3">3. Your details</div>
   <form id="rl-form" novalidate>
     <div class="rl-field">
       <label for="rl-name">Name</label>
@@ -131,6 +157,12 @@
       fetch(API_URL + '?action=slots', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(cb)
         .catch(function () { cb({ ok: false, error: 'Could not load times.' }); });
     }
+  }
+
+  function callBooking(code, cb) {
+    fetch(API_URL + '?action=booking&code=' + encodeURIComponent(code), { credentials: 'omit' })
+      .then(function (r) { return r.json(); }).then(cb)
+      .catch(function () { cb({ ok: false, error: 'Could not load your booking. Please try again.' }); });
   }
 
   function callBook(data, cb) {
@@ -225,7 +257,7 @@
     if (!chosenDay) { note(box, 'Choose a day first.'); fit(); return; }
     box.innerHTML = '';
     slots.filter(function (s) { return s.key === chosenDay; }).forEach(function (s) {
-      box.appendChild(chip(s.time, chosen && chosen.iso === s.iso, function () { chosen = s; el('rl-msg').textContent = ''; renderTimes(); }));
+      box.appendChild(chip(s.time, chosen && chosen.iso === s.iso, function () { chosen = s; say('', false); renderTimes(); }));
     });
     fit();
   }
@@ -241,7 +273,7 @@
   }
 
   function say(text, isError) {
-    var m = el('rl-msg'); m.textContent = text; m.className = 'rl-msg' + (isError ? ' err' : '');
+    var m = el(manageCode ? 'rl-mmsg' : 'rl-msg'); m.textContent = text; m.className = 'rl-msg' + (isError ? ' err' : '');
     fit();
   }
 
@@ -280,7 +312,68 @@
     });
   });
 
-  load();
+  // ---------- moving or cancelling a call (opened from the link in the calendar invite) ----------
+  var query = new URLSearchParams(location.search);
+  var manageCode = inGoogle ? '' : (query.get('manage') || '');
+  if (!window.frameElement || manageCode) document.body.className = 'rl-solo';
+
+  function finish(heading, text, linkText) {
+    var box = el('rl-book'); box.innerHTML = '';
+    var d = document.createElement('div'); d.className = 'rl-done';
+    var h = document.createElement('h2'); h.textContent = heading;
+    var p = document.createElement('p'); p.textContent = text;
+    d.appendChild(h); d.appendChild(p);
+    if (linkText) {
+      var p2 = document.createElement('p'); var a = document.createElement('a');
+      a.href = 'https://reellab.la/contact/'; a.textContent = linkText; p2.appendChild(a); d.appendChild(p2);
+    }
+    box.appendChild(d); fit();
+  }
+
+  function startManage() {
+    ['rl-step3', 'rl-form'].forEach(function (id) { el(id).className += ' rl-hide'; });
+    el('rl-title').className = '';
+    el('rl-step1').textContent = '1. Pick a new day';
+    el('rl-step2').textContent = '2. Pick a new time';
+    el('rl-sub').textContent = 'Loading your booking...';
+    callBooking(manageCode, function (b) {
+      if (!b || !b.ok) { finish('We could not find that booking.', 'The link may be incomplete. Please email josh@reellab.la and we will sort it out.', 'Book a new call'); return; }
+      if (b.status === 'cancelled') { finish('This call was cancelled.', 'Nothing more to do here.', 'Book a new call'); return; }
+      if (b.status === 'past') { finish('This call has already happened.', 'Want to talk again?', 'Book a new call'); return; }
+      var current = b.when;
+      el('rl-sub').textContent = 'Your call with Josh is set for ' + current + '. Pick a new day and time below to move it. Times are shown in Pacific Time.';
+      el('rl-confirm-text').textContent = 'Cancel your call on ' + current + '?';
+      el('rl-manage').className = '';
+      if (query.get('do') === 'cancel') el('rl-confirm').className = 'rl-confirm';
+      load();
+
+      function busy(on) { ['rl-move', 'rl-cancel-yes', 'rl-cancel-no'].forEach(function (id) { el(id).disabled = on; }); }
+
+      el('rl-move').addEventListener('click', function () {
+        if (!chosen) { say('Please pick a new day and time first.', true); return; }
+        busy(true); say('Moving your call...', false);
+        callBook({ action: 'reschedule', code: manageCode, slot: chosen.iso }, function (r) {
+          busy(false);
+          if (r && r.ok) { finish('Your call is moved.', 'Your strategy call is now set for ' + r.when + '. An updated calendar invite is on its way.'); return; }
+          say((r && r.error) || 'Something went wrong. Please try again.', true);
+          if (r && r.refresh) { chosen = null; load(); }
+        });
+      });
+      el('rl-cancel-open').addEventListener('click', function () { el('rl-confirm').className = 'rl-confirm'; fit(); });
+      el('rl-cancel-no').addEventListener('click', function () { el('rl-confirm').className = 'rl-confirm rl-hide'; fit(); });
+      el('rl-cancel-yes').addEventListener('click', function () {
+        busy(true);
+        callBook({ action: 'cancel', code: manageCode }, function (r) {
+          busy(false);
+          if (r && r.ok) { finish('Your call is cancelled.', 'Your strategy call on ' + r.when + ' has been cancelled.', 'Book a new call'); return; }
+          el('rl-confirm-text').textContent = (r && r.error) || 'Something went wrong. Please try again.';
+        });
+      });
+      fit();
+    });
+  }
+
+  if (manageCode) startManage(); else load();
 })();
 </script>
 </body>
