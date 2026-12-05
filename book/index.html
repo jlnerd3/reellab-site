@@ -17,7 +17,18 @@
   .rl-step { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #8a7a55; margin: 22px 0 10px; }
   .rl-step:first-of-type { margin-top: 6px; }
   .rl-days, .rl-times { display: flex; flex-wrap: wrap; gap: 8px; }
-  .rl-days { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .rl-days { display: block; }
+  .rl-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .rl-cal-title { font-size: 16px; font-weight: 600; }
+  .rl-cal-nav { width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(18,18,16,.14); background: #faf8f3; color: #121210; font-size: 18px; line-height: 1; cursor: pointer; font-family: inherit; }
+  .rl-cal-nav:hover { border-color: #c9b88e; }
+  .rl-cal-nav[disabled] { opacity: .3; cursor: default; }
+  .rl-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .rl-cal-dow { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(18,18,16,.45); padding: 4px 0; }
+  .rl-cal-day { height: 44px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: rgba(18,18,16,.28); font-size: 15px; font-family: inherit; padding: 0; }
+  .rl-cal-day.open { border-color: rgba(18,18,16,.14); background: #faf8f3; color: #121210; font-weight: 600; cursor: pointer; }
+  .rl-cal-day.open:hover { border-color: #c9b88e; }
+  .rl-cal-day.open[aria-pressed="true"] { background: #121210; color: #f5f2ea; border-color: #121210; }
   .rl-chip { border: 1px solid rgba(18,18,16,.14); background: #faf8f3; color: #121210; border-radius: 12px; padding: 10px 12px; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit; }
   .rl-chip:hover { border-color: #c9b88e; }
   .rl-chip[aria-pressed="true"] { background: #121210; color: #f5f2ea; border-color: #121210; }
@@ -148,23 +159,73 @@
     target.appendChild(s);
   }
 
+  // Calendar. Every date is worked out in Pacific Time, whatever the visitor's own time zone is.
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var pacific = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric' });
+  var viewMonth = null;                       // year * 12 + month (0 to 11)
+
+  function keyOf(iso) {                       // "2026-12-16" for a slot
+    var o = {};
+    pacific.formatToParts(new Date(iso)).forEach(function (p) { o[p.type] = Number(p.value); });
+    return o.year + '-' + (o.month < 10 ? '0' : '') + o.month + '-' + (o.day < 10 ? '0' : '') + o.day;
+  }
+  function monthOf(key) { return Number(key.slice(0, 4)) * 12 + Number(key.slice(5, 7)) - 1; }
+
   function renderDays() {
     var box = el('rl-days'); box.innerHTML = '';
-    var days = [];
-    slots.forEach(function (s) { if (days.indexOf(s.day) === -1) days.push(s.day); });
-    if (!days.length) { note(box, 'No open times right now. Please email josh@reellab.la.'); return; }
-    days.forEach(function (d) {
-      box.appendChild(chip(d, d === chosenDay, function () { chosenDay = d; chosen = null; renderDays(); renderTimes(); }));
+    var open = {}, keys = [];
+    slots.forEach(function (s) { if (!open[s.key]) { open[s.key] = true; keys.push(s.key); } });
+    if (!keys.length) { note(box, 'No open times right now. Please email josh@reellab.la.'); fit(); return; }
+    keys.sort();
+    var first = monthOf(keys[0]), last = monthOf(keys[keys.length - 1]);
+    if (viewMonth === null || viewMonth < first || viewMonth > last) viewMonth = chosenDay ? monthOf(chosenDay) : first;
+    var year = Math.floor(viewMonth / 12), month = viewMonth % 12;
+
+    var head = document.createElement('div'); head.className = 'rl-cal-head';
+    function nav(label, text, step, off) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rl-cal-nav';
+      b.setAttribute('aria-label', label); b.textContent = text; b.disabled = off;
+      b.addEventListener('click', function () { viewMonth += step; renderDays(); });
+      return b;
+    }
+    var title = document.createElement('div'); title.className = 'rl-cal-title'; title.textContent = MONTHS[month] + ' ' + year;
+    head.appendChild(nav('Previous month', '\u2039', -1, viewMonth <= first));
+    head.appendChild(title);
+    head.appendChild(nav('Next month', '\u203A', 1, viewMonth >= last));
+    box.appendChild(head);
+
+    var grid = document.createElement('div'); grid.className = 'rl-cal-grid';
+    ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function (d) {
+      var c = document.createElement('div'); c.className = 'rl-cal-dow'; c.textContent = d; grid.appendChild(c);
     });
+    var lead = new Date(Date.UTC(year, month, 1)).getUTCDay();
+    var count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement('div'));
+    for (var d = 1; d <= count; d++) {
+      (function (d) {
+        var key = year + '-' + (month < 9 ? '0' : '') + (month + 1) + '-' + (d < 10 ? '0' : '') + d;
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = d;
+        b.className = 'rl-cal-day' + (open[key] ? ' open' : '');
+        if (open[key]) {
+          b.setAttribute('aria-pressed', key === chosenDay ? 'true' : 'false');
+          b.setAttribute('aria-label', MONTHS[month] + ' ' + d);
+          b.addEventListener('click', function () { chosenDay = key; chosen = null; renderDays(); renderTimes(); });
+        } else {
+          b.disabled = true; b.setAttribute('aria-label', MONTHS[month] + ' ' + d + ', no open times');
+        }
+        grid.appendChild(b);
+      })(d);
+    }
+    box.appendChild(grid);
     fit();
   }
 
   function renderTimes() {
     var box = el('rl-times');
-    if (!chosenDay) { note(box, 'Choose a day first.'); return; }
+    if (!chosenDay) { note(box, 'Choose a day first.'); fit(); return; }
     box.innerHTML = '';
-    slots.filter(function (s) { return s.day === chosenDay; }).forEach(function (s) {
-      box.appendChild(chip(s.time, chosen && chosen.iso === s.iso, function () { chosen = s; renderTimes(); }));
+    slots.filter(function (s) { return s.key === chosenDay; }).forEach(function (s) {
+      box.appendChild(chip(s.time, chosen && chosen.iso === s.iso, function () { chosen = s; el('rl-msg').textContent = ''; renderTimes(); }));
     });
     fit();
   }
@@ -173,7 +234,8 @@
     callSlots(function (r) {
       if (!r || !r.ok) { note(el('rl-days'), (r && r.error) || 'Could not load times.'); return; }
       slots = r.slots || [];
-      if (chosenDay && !slots.some(function (s) { return s.day === chosenDay; })) chosenDay = null;
+      slots.forEach(function (s) { s.key = keyOf(s.iso); });
+      if (chosenDay && !slots.some(function (s) { return s.key === chosenDay; })) chosenDay = null;
       renderDays(); renderTimes();
     });
   }
