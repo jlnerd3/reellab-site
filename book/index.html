@@ -154,7 +154,7 @@
     try {
       var w = window.frameElement ? window.parent : window;
       w.dataLayer = w.dataLayer || [];
-      (function () { w.dataLayer.push(arguments); })('event', name);
+      (function () { w.dataLayer.push(arguments); })('event', name, { send_to: 'G-YKDRY2HG5G' });   // the site's Google Analytics ID
     } catch (e) {}
   }
   if (!window.frameElement && !inGoogle) {

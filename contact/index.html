@@ -522,7 +522,7 @@ p{text-wrap:pretty}
         body: JSON.stringify({ action: 'brief', name: v('Full Name'), company: v('Company / Brand'), email: v('Email'),
                                phone: v('Phone'), goals: v('Brand and Goals'), website: v('company-website') }) });
     } catch (e) {}
-    try { window.dataLayer = window.dataLayer || []; (function () { dataLayer.push(arguments); })('event', 'contact_form_sent'); } catch (e) {}
+    try { window.dataLayer = window.dataLayer || []; (function () { dataLayer.push(arguments); })('event', 'contact_form_sent', { send_to: 'G-YKDRY2HG5G' }); } catch (e) {}
   });
 })();
 </script>
